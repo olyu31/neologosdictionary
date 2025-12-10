@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoLogos - Словарь современной лексики</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary-pink: #ffeff6;
+--secondary-pink: #ffcfe5;
+--accent-pink: #ff85b8;
+--dark-pink: #e75480;
+--text-dark: #333333;
+--text-light: #666666;
+--white: #ffffff;
+--shadow: rgba(255, 133, 184, 0.15);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background-color: var(--primary-pink);
+color: var(--text-dark);
+line-height: 1.6;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* Header */
+header {
+background-color: var(--white);
+box-shadow: 0 4px 20px var(--shadow);
+position: sticky;
+top: 0;
+z-index: 1000;
+}
+
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 0;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo h1 {
+font-family: 'Playfair Display', serif;
+font-weight: 600;
+color: var(--dark-pink);
+font-size: 2.2rem;
+}
+
+.logo-icon {
+color: var(--accent-pink);
+font-size: 2rem;
+}
+
+.current-year {
+background-color: var(--accent-pink);
+color: white;
+padding: 4px 12px;
+border-radius: 20px;
+font-size: 0.9rem;
+font-weight: 600;
+}
+
+nav ul {
+display: flex;
+list-style: none;
+gap: 30px;
+}
+
+nav a {
+text-decoration: none;
+color: var(--text-dark);
+font-weight: 500;
+transition: color 0.3s;
+padding: 5px 0;
+position: relative;
+}
+
+nav a:hover {
+color: var(--dark-pink);
+}
+
+nav a.active {
+color: var(--dark-pink);
+}
+
+nav a.active::after {
+content: '';
+position: absolute;
+bottom: -5px;
+left: 0;
+width: 100%;
+height: 2px;
+background-color: var(--accent-pink);
+}
+
+.auth-buttons {
+display: flex;
+gap: 15px;
+}
+
+.btn {
+padding: 10px 20px;
+border-radius: 30px;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s;
+border: none;
+font-size: 0.95rem;
+}
+
+.btn-outline {
+background-color: transparent;
+border: 2px solid var(--accent-pink);
+color: var(--accent-pink);
+}
+
+.btn-outline:hover {
+background-color: var(--accent-pink);
+color: white;
+}
+
+.btn-filled {
+background-color: var(--accent-pink);
+color: white;
+}
+
+.btn-filled:hover {
+background-color: var(--dark-pink);
+}
+
+.mobile-menu-btn {
+display: none;
+background: none;
+border: none;
+font-size: 1.5rem;
+color: var(--dark-pink);
+cursor: pointer;
+}
+
+/* Main Content */
+main {
+padding: 40px 0;
+}
+
+.search-section {
+margin-bottom: 40px;
+text-align: center;
+}
+
+.search-section h2 {
+font-family: 'Playfair Display', serif;
+font-size: 2.5rem;
+margin-bottom: 10px;
+color: var(--text-dark);
+}
+
+.search-section p {
+color: var(--text-light);
+margin-bottom: 30px;
+max-width: 700px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.search-container {
+max-width: 700px;
+margin: 0 auto;
+position: relative;
+}
+
+.search-input {
+width: 100%;
+padding: 18px 25px;
+border: 2px solid var(--secondary-pink);
+border-radius: 50px;
+font-size: 1.1rem;
+background-color: white;
+box-shadow: 0 5px 20px var(--shadow);
+transition: border-color 0.3s;
+}
+
+.search-input:focus {
+outline: none;
+border-color: var(--accent-pink);
+}
+
+.search-btn {
+position: absolute;
+right: 10px;
+top: 50%;
+transform: translateY(-50%);
+background-color: var(--accent-pink);
+color: white;
+border: none;
+border-radius: 50%;
+width: 50px;
+height: 50px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+
+.search-btn:hover {
+background-color: var(--dark-pink);
+}
+
+/* Word Display */
+.word-display {
+background-color: white;
+border-radius: 20px;
+padding: 30px;
+box-shadow: 0 10px 30px var(--shadow);
+margin-bottom: 40px;
+display: none;
+}
+
+.word-display.active {
+display: block;
+animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.word-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 25px;
+border-bottom: 2px solid var(--primary-pink);
+padding-bottom: 20px;
+}
+
+.word-title {
+display: flex;
+align-items: center;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+.word-title h3 {
+font-size: 2.2rem;
+color: var(--text-dark);
+}
+
+.word-tags {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.tag {
+padding: 5px 12px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 600;
+}
+
+.tag-origin {
+background-color: #e6f7ff;
+color: #0066cc;
+}
+
+.tag-type {
+background-color: #f0f9ff;
+color: #0ea5e9;
+}
+
+.tag-domain {
+background-color: #f0fdf4;
+color: #16a34a;
+}
+
+.word-year {
+font-size: 1.2rem;
+font-weight: 600;
+color: var(--dark-pink);
+background-color: var(--primary-pink);
+padding: 8px 16px;
+border-radius: 30px;
+}
+
+.word-definition {
+margin-bottom: 25px;
+}
+
+.word-definition h4 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+color: var(--text-dark);
+}
+
+.word-definition p {
+color: var(--text-light);
+font-size: 1.1rem;
+}
+
+.word-context h4 {
+font-size: 1.3rem;
+margin-bottom: 10px;
+color: var(--text-dark);
+}
+
+.word-context p {
+color: var(--text-light);
+background-color: var(--primary-pink);
+padding: 15px;
+border-radius: 10px;
+font-style: italic;
+border-left: 4px solid var(--accent-pink);
+}
+
+/* Sections */
+.section {
+margin-bottom: 50px;
+}
+
+.section-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 25px;
+}
+
+.section-title {
+font-family: 'Playfair Display', serif;
+font-size: 1.8rem;
+color: var(--text-dark);
+}
+
+.section-link {
+color: var(--accent-pink);
+text-decoration: none;
+font-weight: 600;
+display: flex;
+align-items: center;
+gap: 5px;
+}
+
+.section-link:hover {
+text-decoration: underline;
+}
+
+/* Word Grid */
+.word-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 20px;
+}
+
+.word-card {
+background-color: white;
+border-radius: 15px;
+padding: 20px;
+box-shadow: 0 5px 15px var(--shadow);
+transition: transform 0.3s, box-shadow 0.3s;
+cursor: pointer;
+}
+
+.word-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 25px var(--shadow);
+}
+
+.word-card-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 15px;
+}
+
+.word-card-title {
+font-size: 1.3rem;
+font-weight: 600;
+color: var(--text-dark);
+}
+
+.word-card-year {
+font-size: 0.9rem;
+font-weight: 600;
+color: var(--dark-pink);
+background-color: var(--primary-pink);
+padding: 4px 10px;
+border-radius: 15px;
+}
+
+.word-card-definition {
+color: var(--text-light);
+font-size: 0.95rem;
+line-height: 1.5;
+display: -webkit-box;
+-webkit-line-clamp: 3;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+/* Forms */
+.form-container {
+background-color: white;
+border-radius: 20px;
+padding: 30px;
+box-shadow: 0 10px 30px var(--shadow);
+}
+
+.form-title {
+font-family: 'Playfair Display', serif;
+font-size: 1.8rem;
+color: var(--text-dark);
+margin-bottom: 25px;
+}
+
+.form-group {
+margin-bottom: 20px;
+}
+
+.form-label {
+display: block;
+margin-bottom: 8px;
+font-weight: 600;
+color: var(--text-dark);
+}
+
+.form-control {
+width: 100%;
+padding: 12px 15px;
+border: 2px solid var(--secondary-pink);
+border-radius: 10px;
+font-family: 'Inter', sans-serif;
+font-size: 1rem;
+transition: border-color 0.3s;
+}
+
+.form-control:focus {
+outline: none;
+border-color: var(--accent-pink);
+}
+
+textarea.form-control {
+min-height: 150px;
+resize: vertical;
+}
+
+/* Alphabet Filter */
+.alphabet-filter {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 25px;
+}
+
+.letter-btn {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+border: 2px solid var(--secondary-pink);
+background-color: white;
+color: var(--text-dark);
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s;
+}
+
+.letter-btn:hover, .letter-btn.active {
+background-color: var(--accent-pink);
+color: white;
+border-color: var(--accent-pink);
+}
+
+/* Footer */
+footer {
+background-color: var(--white);
+padding: 40px 0;
+margin-top: 60px;
+box-shadow: 0 -5px 20px var(--shadow);
+}
+
+.footer-content {
+display: flex;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 40px;
+}
+
+.footer-section {
+flex: 1;
+min-width: 250px;
+}
+
+.footer-section h4 {
+font-family: 'Playfair Display', serif;
+font-size: 1.3rem;
+margin-bottom: 20px;
+color: var(--text-dark);
+}
+
+.footer-links {
+list-style: none;
+}
+
+.footer-links li {
+margin-bottom: 10px;
+}
+
+.footer-links a {
+color: var(--text-light);
+text-decoration: none;
+transition: color 0.3s;
+}
+
+.footer-links a:hover {
+color: var(--accent-pink);
+}
+
+.footer-bottom {
+text-align: center;
+margin-top: 40px;
+padding-top: 20px;
+border-top: 1px solid var(--secondary-pink);
+color: var(--text-light);
+font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+nav ul {
+gap: 20px;
+}
+
+.word-grid {
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+}
+
+@media (max-width: 768px) {
+.header-content {
+flex-wrap: wrap;
+}
+
+.mobile-menu-btn {
+display: block;
+order: 1;
+}
+
+.logo {
+order: 0;
+}
+
+.auth-buttons {
+order: 2;
+margin-left: auto;
+}
+
+nav {
+order: 3;
+width: 100%;
+margin-top: 20px;
+display: none;
+}
+
+nav.active {
+display: block;
+}
+
+nav ul {
+flex-direction: column;
+gap: 15px;
+}
+
+.word-header {
+flex-direction: column;
+gap: 15px;
+}
+
+.word-year {
+align-self: flex-start;
+}
+
+.footer-content {
+flex-direction: column;
+gap: 30px;
+}
+}
+
+@media (max-width: 576px) {
+.word-title h3 {
+font-size: 1.8rem;
+}
+
+.word-grid {
+grid-template-columns: 1fr;
+}
+
+.section-header {
+flex-direction: column;
+align-items: flex-start;
+gap: 10px;
+}
+
+.alphabet-filter {
+gap: 5px;
+}
+
+.letter-btn {
+width: 35px;
+height: 35px;
+font-size: 0.9rem;
+}
+}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header>
+<div class="container">
+<div class="header-content">
+<div class="logo">
+<i class="fas fa-book-open logo-icon"></i>
+<h1>NeoLogos</h1>
+<div class="current-year">2024</div>
+</div>
+
+<button class="mobile-menu-btn" id="mobileMenuBtn">
+<i class="fas fa-bars"></i>
+</button>
+
+<nav id="mainNav">
+<ul>
+<li><a href="#dictionary" class="active">Словарь</a></li>
+<li><a href="#thematic">Тематические подборки</a></li>
+<li><a href="#latest">Лента добавлений</a></li>
+<li><a href="#suggest">Предложить слово</a></li>
+</ul>
+</nav>
+
+<div class="auth-buttons">
+<button class="btn btn-outline">Войти</button>
+<button class="btn btn-filled">Регистрация</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Main Content -->
+<main class="container">
+<!-- Search Section -->
+<section class="search-section">
+<h2>Современный словарь актуальной лексики</h2>
+<p>Исследуйте новые слова, их происхождение, контекст использования и тренды популярности. Словарь обновляется ежегодно.</p>
+
+<div class="search-container">
+<input type="text" class="search-input" id="searchInput" placeholder="Введите слово для поиска...">
+<button class="search-btn" id="searchBtn">
+<i class="fas fa-search"></i>
+</button>
+</div>
+</section>
+
+<!-- Word Display -->
+<div class="word-display active" id="wordDisplay">
+<div class="word-header">
+<div class="word-title">
+<h3 id="displayWord">Stan</h3>
+<div class="word-tags">
+<span class="tag tag-origin">сленг</span>
+<span class="tag tag-type">существительное, глагол</span>
+<span class="tag tag-domain">интернет, поп-культура</span>
+</div>
+</div>
+<div class="word-year" id="displayYear">2000</div>
+</div>
+
+<div class="word-definition">
+<h4>Определение</h4>
+<p id="displayDefinition">Одержимый поклонник (часто музыкального исполнителя или знаменитости), проявляющий чрезмерную преданность.</p>
+</div>
+
+<div class="word-context">
+<h4>Контекст появления и употребления</h4>
+<p id="displayContext">Слово происходит от одноименной песни Эминема "Stan" (2000), посвященной навязчивому фанату. Первоначально использовалось в контексте фан-культуры, затем стало общеупотребительным интернет-сленгом для обозначения страстных поклонников.</p>
+</div>
+</div>
+
+<!-- Alphabetical Index -->
+<section class="section" id="dictionary">
+<div class="section-header">
+<h3 class="section-title">Алфавитный указатель</h3>
+<a href="#" class="section-link" id="viewAllWords">Все 80 слов <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="alphabet-filter" id="alphabetFilter">
+<!-- Буквы будут добавлены через JavaScript -->
+</div>
+
+<div class="word-grid" id="alphabeticalGrid">
+<!-- Words will be populated by JavaScript -->
+</div>
+</section>
+
+<!-- Thematic Collections -->
+<section class="section" id="thematic">
+<div class="section-header">
+<h3 class="section-title">Тематические подборки</h3>
+<a href="#" class="section-link">Все подборки <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="word-grid">
+<div class="word-card" data-category="internet">
+<div class="word-card-header">
+<h4 class="word-card-title">Интернет-сленг</h4>
+<div class="word-card-year">2010-2024</div>
+</div>
+<p class="word-card-definition">Слова и выражения, возникшие в интернет-среде: stan, simp, ghosting, main character energy, glow-up, flex, clout, cancelling, vibe check, spill the tea, sus, bet, no cap, slay.</p>
+</div>
+
+<div class="word-card" data-category="work">
+<div class="word-card-header">
+<h4 class="word-card-title">Рабочая лексика</h4>
+<div class="word-card-year">2020-2024</div>
+</div>
+<p class="word-card-definition">Термины, связанные с современными трудовыми отношениями: quiet quitting, rage-apply, career cushioning, The Great Resignation, moonlighting, bare minimum Monday, lazy girl job, act your wage.</p>
+</div>
+
+<div class="word-card" data-category="tech">
+<div class="word-card-header">
+<h4 class="word-card-title">Технологии</h4>
+<div class="word-card-year">2015-2024</div>
+</div>
+<p class="word-card-definition">Слова, связанные с цифровыми технологиями и интернетом: phygital, metaverse, NFT, Web3, crypto, de-influencing, hybrid work, digital nomad, prompt, generative AI, deepfake.</p>
+</div>
+
+<div class="word-card" data-category="psychology">
+<div class="word-card-header">
+<h4 class="word-card-title">Психология и отношения</h4>
+<div class="word-card-year">2015-2024</div>
+</div>
+<p class="word-card-definition">Термины, описывающие современные психологические концепции и отношения: gaslight, love bombing, trauma dumping, triggered, safe space, microaggression, situationship, emotional intelligence.</p>
+</div>
+</div>
+</section>
+
+<!-- Latest Additions -->
+<section class="section" id="latest">
+<div class="section-header">
+<h3 class="section-title">Лента последних добавлений</h3>
+<a href="#" class="section-link">Вся лента <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="word-grid" id="latestGrid">
+<!-- Latest words will be populated by JavaScript -->
+</div>
+</section>
+
+<!-- Suggest Word -->
+<section class="section" id="suggest">
+<div class="section-header">
+<h3 class="section-title">Предложить слово</h3>
+<p>Только для зарегистрированных пользователей</p>
+</div>
+
+<div class="form-container">
+<h3 class="form-title">Заявка на добавление новой лексической единицы</h3>
+<form id="suggestForm">
+<div class="form-group">
+<label for="word" class="form-label">Слово или выражение*</label>
+<input type="text" id="word" class="form-control" required placeholder="Введите слово или фразу">
+</div>
+
+<div class="form-group">
+<label for="definition" class="form-label">Определение*</label>
+<textarea id="definition" class="form-control" required placeholder="Дайте четкое определение слова"></textarea>
+</div>
+
+<div class="form-group">
+<label for="context" class="form-label">Контекст появления*</label>
+<textarea id="context" class="form-control" required placeholder="Опишите контекст, в котором появилось слово, сферу употребления"></textarea>
+</div>
+
+<div class="form-group">
+<label for="examples" class="form-label">Примеры употребления из авторитетных источников*</label>
+<textarea id="examples" class="form-control" required placeholder="Приведите 2-3 примера употребления слова из надежных источников (СМИ, книги, научные статьи)"></textarea>
+</div>
+
+<div class="form-group">
+<label for="year" class="form-label">Год актуализации (примерный)</label>
+<input type="number" id="year" class="form-control" min="1900" max="2024" value="2023">
+</div>
+
+<div class="form-group">
+<label class="form-label">Тип словообразования</label>
+<select class="form-control">
+<option value="slang">Сленг</option>
+<option value="loanword">Заимствование</option>
+<option value="neologism">Неологизм</option>
+<option value="abbreviation">Аббревиатура</option>
+<option value="compound">Сложное слово</option>
+</select>
+</div>
+
+<div class="form-group">
+<label class="form-label">Сфера употребления</label>
+<select class="form-control">
+<option value="internet">Интернет</option>
+<option value="work">Работа</option>
+<option value="psychology">Психология</option>
+<option value="technology">Технологии</option>
+<option value="culture">Культура</option>
+<option value="fashion">Мода</option>
+</select>
+</div>
+
+<button type="submit" class="btn btn-filled" style="width: 100%; padding: 15px; font-size: 1.1rem;">Отправить заявку</button>
+</form>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-section">
+<h4>NeoLogos</h4>
+<p>Словарь современной лексики, отслеживающий появление и эволюцию новых слов в русском языке.</p>
+<p>Актуальность данных: 2024 год</p>
+</div>
+
+<div class="footer-section">
+<h4>Разделы</h4>
+<ul class="footer-links">
+<li><a href="#dictionary">Алфавитный указатель</a></li>
+<li><a href="#thematic">Тематические подборки</a></li>
+<li><a href="#latest">Лента добавлений</a></li>
+<li><a href="#suggest">Предложить слово</a></li>
+</ul>
+</div>
+
+<div class="footer-section">
+<h4>Ресурсы</h4>
+<ul class="footer-links">
+<li><a href="#">О проекте</a></li>
+<li><a href="#">Методология</a></li>
+<li><a href="#">Партнеры</a></li>
+<li><a href="#">API для разработчиков</a></li>
+<li><a href="#">Контакты</a></li>
+</ul>
+</div>
+
+<div class="footer-section">
+<h4>Подписаться на обновления</h4>
+<p>Получайте уведомления о новых словах и трендах</p>
+<div style="display: flex; margin-top: 15px;">
+<input type="email" placeholder="Ваш email" style="padding: 10px; border: 1px solid var(--secondary-pink); border-radius: 30px 0 0 30px; flex: 1;">
+<button style="background-color: var(--accent-pink); color: white; border: none; padding: 0 20px; border-radius: 0 30px 30px 0; cursor: pointer;">OK</button>
+</div>
+</div>
+</div>
+
+<div class="footer-bottom">
+<p>© 2024 NeoLogos. Все права защищены. Данные обновляются ежедневно.</p>
+</div>
+</div>
+</footer>
+
+<script>
+// 80 самых популярных слов с полными определениями и контекстами
+const allWords = [
+{ word: "Stan", definition: "Одержимый поклонник (часто музыкального исполнителя или знаменитости), проявляющий чрезмерную преданность.", context: "Слово происходит от одноименной песни Эминема 'Stan' (2000), посвященной навязчивому фанату. Первоначально использовалось в контексте фан-культуры, затем стало общеупотребительным интернет-сленгом для обозначения страстных поклонников.", year: 2000, tags: ["сленг", "существительное, глагол", "интернет, поп-культура"] },
+{ word: "Simp", definition: "Тот, кто слишком старается понравиться кому-либо, особенно в романтическом контексте, часто в ущерб собственному достоинству.", context: "Изначально использовалось в инцель-сообществах, сейчас распространилось как мем для обозначения чрезмерно услужливых людей, особенно мужчин, которые делают слишком много для женщин, не получая взаимности.", year: 2019, tags: ["сленг", "существительное", "интернет, отношения"] },
+{ word: "Ghosting", definition: "Внезапное и полное прекращение общения без объяснения причин, особенно в контексте романтических или дружеских отношений.", context: "Термин пришел из сферы знакомств, где один из партнеров внезапно перестает отвечать на сообщения и исчезает из жизни другого. Сейчас применяется и в других контекстах, включая профессиональные отношения.", year: 2015, tags: ["сленг", "существительное", "отношения, интернет"] },
+{ word: "Main character energy", definition: "Ощущение себя главным героем собственной жизни, вера в то, что окружающий мир вращается вокруг тебя.", context: "Популяризировано в TikTok, описывает поведение человека, который ведет себя как главный герой фильма — уверенно, с достоинством, иногда с легким нарциссическим оттенком.", year: 2020, tags: ["мем", "фразеологизм", "интернет, психология"] },
+{ word: "Glow-up", definition: "Впечатляющее преображение, позитивные изменения во внешности, стиле или жизни в целом.", context: "Изначально использовалось в бьюти-сообществе для описания улучшения внешности, теперь описывает любое значительное улучшение во внешности, карьере или жизни в целом.", year: 2016, tags: ["сленг", "существительное", "внешность, соцсети"] },
+{ word: "Flex", definition: "Хвастаться, показывать что-то, демонстрировать свои достижения, богатство или возможности.", context: "Происходит от английского 'to flex' (сгибать мышцы), теперь означает демонстрацию богатства, достижений или возможностей, часто в социальных сетях.", year: 2017, tags: ["сленг", "глагол", "интернет, соцсети"] },
+{ word: "Clout", definition: "Влияние в социальных сетях, популярность, социальный капитал.", context: "В хип-хоп культуре означало уважение, сейчас перешло в значение социального влияния, измеряемого в подписчиках, лайках и вовлеченности аудитории.", year: 2018, tags: ["сленг", "существительное", "интернет, медиа"] },
+{ word: "Cancelling", definition: "'Отмена' кого-либо, коллективный бойкот знаменитости, бренда или публичной фигуры из-за неприемлемых высказываний или поступков.", context: "Феномен коллективного бойкота знаменитости или бренда из-за неприемлемых высказываний или поступков, обычно происходит в социальных сетях.", year: 2017, tags: ["сленг", "существительное", "интернет, культура"] },
+{ word: "Vibe check", definition: "Проверка атмосферы, оценка общего настроения ситуации или человека.", context: "Интернет-мем, означающий оценку общего настроения ситуации или человека. Часто используется в формате 'пройти проверку на вибрации' (пройти vibe check).", year: 2019, tags: ["мем", "фразеологизм", "интернет"] },
+{ word: "Spill the tea", definition: "Делиться сплетнями, раскрывать интересную или скандальную информацию.", context: "Происходит из афроамериканской и ЛГБТК+ культуры, где 'tea' означает сплетни или интересную информацию. 'Spill the tea' — поделиться этой информацией.", year: 2017, tags: ["сленг", "фразеологизм", "интернет, поп-культура"] },
+{ word: "Sus", definition: "Подозрительный, вызывающий сомнения, ненадежный.", context: "Сокращение от английского 'suspicious', популяризировано игрой Among Us, где игроки ищут 'подозрительных' (sus) участников, которые могут быть предателями.", year: 2020, tags: ["сленг", "прилагательное", "интернет, гейминг"] },
+{ word: "Bet", definition: "Договорились, ясно, согласен; используется для выражения согласия или подтверждения.", context: "Современное использование слова, означающее согласие или подтверждение. Например: 'Встречаемся в 5?' — 'Bet!' (Договорились!).", year: 2018, tags: ["сленг", "междометие", "интернет"] },
+{ word: "No cap", definition: "Без обмана, честно, серьезно.", context: "Происходит из афроамериканского сленга, где 'cap' означает ложь. 'No cap' — 'без вранья', 'говорю серьезно'.", year: 2019, tags: ["сленг", "фразеологизм", "интернет"] },
+{ word: "Slay", definition: "Быть великолепным, делать что-то исключительно хорошо, выглядеть потрясающе.", context: "Изначально из балльной культуры, теперь означает делать что-то исключительно хорошо, особенно в контексте моды, выступления или достижения.", year: 2015, tags: ["сленг", "глагол", "интернет, поп-культура"] },
+{ word: "Rizz", definition: "Умение флиртовать, обаяние, харизма в романтическом контексте.", context: "Сокращение от 'charisma', популяризировано стримером Kai Cenat. Обозначает способность привлекать романтических партнеров.", year: 2022, tags: ["сленг", "существительное", "интернет, отношения"] },
+{ word: "GOAT", definition: "Величайший в истории (в своей области).", context: "Аббревиатура от 'Greatest Of All Time'. Используется для обозначения лучших спортсменов, музыкантов или специалистов в любой области.", year: 2013, tags: ["аббревиатура", "существительное", "спорт, интернет"] },
+{ word: "Soft launch", definition: "Тихий запуск, неофициальное представление чего-либо ограниченной аудитории.", context: "Понятие из маркетинга, теперь также используется для обозначения неофициального анонса отношений в соцсетях (например, публикация фото с партнером без явного указания на отношения).", year: 2021, tags: ["маркетинг", "существительное", "соцсети, отношения"] },
+{ word: "Beige flag", definition: "Скучная, неинтересная, но не обязательно плохая черта характера или привычка.", context: "Развитие концепции 'red flags' (предупреждающие знаки) в отношениях. Beige flag — нечто скучное или странное, но не опасное.", year: 2022, tags: ["мем", "существительное", "интернет, отношения"] },
+{ word: "Hard launch", definition: "Официальный запуск, публичное представление чего-либо.", context: "Противоположность soft launch — официальное публичное представление продукта или отношений (например, прямой анонс отношений в соцсетях).", year: 2021, tags: ["маркетинг", "существительное", "соцсети, бизнес"] },
+{ word: "Gatekeep", definition: "Ограничивать доступ к чему-либо, пытаться контролировать, кто может быть частью сообщества или иметь доступ к информации.", context: "Критика поведения, когда люди пытаются ограничить доступ других к определенным сообществам или знаниям, особенно в субкультурах.", year: 2017, tags: ["сленг", "глагол", "интернет, социология"] },
+{ word: "Gaslight", definition: "Манипулировать сознанием человека, заставляя его сомневаться в своем восприятии реальности.", context: "Термин происходит из пьесы 'Газовый свет' (1938) и одноименного фильма (1944), теперь обозначает форму психологического насилия, когда один человек систематически заставляет другого сомневаться в своей адекватности.", year: 2018, tags: ["психология", "глагол", "отношения, психология"] },
+{ word: "Body count", definition: "Количество сексуальных партнеров у человека.", context: "Первоначально военный термин (количество убитых), теперь используется в контексте отношений для обозначения количества сексуальных партнеров.", year: 2020, tags: ["сленг", "существительное", "отношения"] },
+{ word: "Shook", definition: "В шоке, потрясенный, очень удивленный.", context: "Неправильная форма прошедшего времени от 'shake', ставшая сленгом для выражения сильного удивления или потрясения.", year: 2016, tags: ["сленг", "прилагательное", "интернет"] },
+{ word: "Salty", definition: "Озлобленный, раздраженный, обиженный, особенно после проигрыша или неудачи.", context: "Происходит из геймерского сленга, описывает человека, который злится после проигрыша в игре. Теперь используется в более широком контексте.", year: 2015, tags: ["сленг", "прилагательное", "гейминг, интернет"] },
+{ word: "Tea", definition: "Сплетни, интересная информация, новости, особенно скандального характера.", context: "Как и 'spill the tea', происходит из балльной культуры, где означает сплетни или интересную информацию. 'The tea' — горячие новости.", year: 2016, tags: ["сленг", "существительное", "интернет, поп-культура"] },
+{ word: "Thirsty", definition: "Жаждущий внимания, отчаянно нуждающийся в одобрении или романтическом интересе.", context: "Изначально означало сильное сексуальное желание, теперь чаще описывает отчаянную потребность во внимании или одобрении, особенно в социальных сетях.", year: 2017, tags: ["сленг", "прилагательное", "интернет, отношения"] },
+{ word: "Woke", definition: "Социально сознательный, осведомленный о проблемах социальной справедливости, особенно расовой и гендерной.", context: "Происходит из афроамериканского сленга ('stay woke' — быть бдительным к несправедливости). Сейчас используется как термин для обозначения социальной сознательности, иногда с ироническим оттенком.", year: 2014, tags: ["сленг", "прилагательное", "социология, политика"] },
+{ word: "Yas", definition: "Восклицание, выражающее восторг, одобрение или поддержку.", context: "Происходит из балльной и ЛГБТК+ культуры, популяризировано в интернете как выражение восторга или одобрения.", year: 2013, tags: ["сленг", "междометие", "интернет, поп-культура"] },
+{ word: "Fam", definition: "Близкие друзья, люди, которых считаешь семьей.", context: "Сокращение от 'family', используется для обозначения близких друзей или группы людей, с которыми чувствуешь родство.", year: 2015, tags: ["сленг", "существительное", "интернет"] },
+{ word: "Gucci", definition: "Хороший, крутой, отличный, качественный.", context: "От названия бренда Gucci, стало означать что-то хорошее, качественное или крутое. 'It's all Gucci' — все отлично.", year: 2016, tags: ["сленг", "прилагательное", "интернет, мода"] },
+{ word: "Lit", definition: "Потрясающий, захватывающий, очень крутой.", context: "Изначально означало состояние алкогольного или наркотического опьянения, теперь описывает что-то очень крутое или захватывающее.", year: 2015, tags: ["сленг", "прилагательное", "интернет"] },
+{ word: "Low-key", definition: "Тихо, незаметно, без лишнего внимания; также может означать 'немного', 'слегка'.", context: "Противоположность 'high-key'. Используется для описания действий, сделанных без привлечения внимания, или для умеренной оценки чего-либо.", year: 2016, tags: ["сленг", "наречие", "интернет"] },
+{ word: "High-key", definition: "Открыто, явно, публично; также может означать 'очень', 'крайне'.", context: "Противоположность 'low-key'. Используется для подчеркивания открытости действия или для усиления оценки ('high-key excited' — очень взволнован).", year: 2016, tags: ["сленг", "наречие", "интернет"] },
+{ word: "Ship", definition: "Одобрять романтические отношения между двумя людьми (обычно вымышленными персонажами или знаменитостями).", context: "Сокращение от 'relationship'. В фан-культуре означает поддержку романтических отношений между персонажами или людьми.", year: 2014, tags: ["сленг", "глагол", "интернет, фан-культура"] },
+{ word: "AF", definition: "Очень, крайне, сильно (сокращение от 'as fuck').", context: "Сокращение от 'as fuck', используется для усиления прилагательного ('tired AF' — очень устал).", year: 2015, tags: ["аббревиатура", "наречие", "интернет"] },
+{ word: "Bop", definition: "Catchy-песня, хит, песня с запоминающейся мелодией.", context: "Описывает песню с запоминающейся мелодией и ритмом, которую хочется слушать снова и снова.", year: 2017, tags: ["сленг", "существительное", "интернет, музыка"] },
+{ word: "Mood", definition: "Это про меня; что-то, с чем можно идентифицировать себя в данный момент.", context: "Используется как реакция на что-то, что точно описывает текущее состояние или чувства человека.", year: 2016, tags: ["мем", "существительное", "интернет"] },
+{ word: "TFW", definition: "То чувство, когда... (сокращение от 'that feeling when').", context: "Используется в мемах и постах для описания ситуаций, вызывающих определенные чувства.", year: 2014, tags: ["аббревиатура", "фразеологизм", "интернет"] },
+{ word: "FOMO", definition: "Страх упустить что-то интересное или важное (сокращение от 'fear of missing out').", context: "Тревожное чувство, что другие люди получают больше удовольствия от жизни, участвуют в более интересных событиях и т.д.", year: 2013, tags: ["аббревиатура", "существительное", "интернет, психология"] },
+{ word: "JOMO", definition: "Радость от того, что что-то упустил, удовольствие от пропуска событий (сокращение от 'joy of missing out').", context: "Противоположность FOMO — осознанное удовольствие от того, что не участвуешь в событии и проводишь время по-своему.", year: 2018, tags: ["аббревиатура", "существительное", "интернет, психология"] },
+{ word: "Doomscrolling", definition: "Прокрутка лент социальных сетей или новостных сайтов, заполненных негативными новостями, часто в ущерб психическому здоровью.", context: "Комбинация 'doom' (гибель) и 'scrolling' (прокрутка). Описывает компульсивное потребление плохих новостей, особенно во время кризисов.", year: 2020, tags: ["неологизм", "существительное", "интернет, психология"] },
+{ word: "TL;DR", definition: "Слишком длинно, не читал; краткое изложение длинного текста (сокращение от 'too long; didn't read').", context: "Используется перед кратким изложением длинного текста для тех, у кого нет времени или желания читать полностью.", year: 2003, tags: ["аббревиатура", "фразеологизм", "интернет"] },
+{ word: "IMHO", definition: "По моему скромному мнению (сокращение от 'in my humble opinion').", context: "Используется для выражения своего мнения с ноткой скромности, хотя часто используется иронически.", year: 1995, tags: ["аббревиатура", "фразеологизм", "интернет"] },
+{ word: "Glitching", definition: "Глючить, вести себя странно или непредсказуемо, как компьютерная программа с ошибками.", context: "Перенос компьютерного термина на человеческое поведение. Описывает ситуации, когда человек или система ведет себя не так, как ожидается.", year: 2019, tags: ["сленг", "глагол", "интернет, технологии"] },
+{ word: "Delulu", definition: "Оторванный от реальности, живущий в иллюзиях, особенно в отношении романтических или карьерных перспектив.", context: "Сокращение от 'delusional'. Часто используется с иронией для описания чрезмерно оптимистичных или нереалистичных ожиданий.", year: 2021, tags: ["сленг", "прилагательное", "интернет, психология"] },
+{ word: "Cheugy", definition: "Немодный, устаревший, пытающийся быть модным, но безуспешно; что-то, что было модным примерно 5-10 лет назад.", context: "Термин, популяризированный в TikTok для описания устаревших или неуклюжих попыток быть модным.", year: 2021, tags: ["сленг", "прилагательное", "интернет, мода"] },
+{ word: "POV", definition: "Точка зрения (сокращение от 'point of view'); также формат видео в TikTok, где зритель видит ситуацию с точки зрения участника.", context: "В интернет-культуре, особенно в TikTok, означает видео, снятое с точки зрения участника события, чтобы зритель почувствовал себя на его месте.", year: 2020, tags: ["аббревиатура", "существительное", "интернет, видео"] },
+{ word: "OTP", definition: "Идеальная пара (сокращение от 'one true pairing').", context: "В фан-культуре означает пару персонажей (или реальных людей), которых считают идеально подходящими друг другу.", year: 2013, tags: ["аббревиатура", "существительное", "интернет, фан-культура"] },
+{ word: "Quiet Quitting", definition: "Тихое увольнение — выполнение только минимальных обязанностей на работе без стремления к карьерному росту или превышению ожиданий.", context: "Термин, популяризированный в 2022 году, описывает явление, когда сотрудники выполняют только то, что прописано в их должностных инструкциях, не беря дополнительной работы.", year: 2022, tags: ["неологизм", "существительное", "работа, социология"] },
+{ word: "Rage-apply", definition: "Массовая рассылка резюме на разные вакансии в состоянии фрустрации от текущей работы.", context: "Сочетание 'rage' (ярость) и 'apply' (подавать заявку). Описывает действие, когда человек в отчаянии от текущей работы начинает массово рассылать резюме.", year: 2022, tags: ["неологизм", "глагол", "работа, психология"] },
+{ word: "Career Cushioning", definition: "Создание карьерной 'подушки безопасности' — поиск дополнительных источников дохода или навыков на случай потери основной работы.", context: "Аналогично финансовой 'подушке безопасности', но для карьеры. Включает нетворкинг, развитие навыков, поиск подработок.", year: 2023, tags: ["неологизм", "существительное", "работа, экономика"] },
+{ word: "The Great Resignation", definition: "Массовое увольнение — явление, когда большое количество сотрудников добровольно уходят с работы после пандемии COVID-19.", context: "Термин, введенный профессором Энтони Клоцем в 2021 году для описания волны увольнений, начавшейся во время и после пандемии COVID-19.", year: 2021, tags: ["неологизм", "существительное", "работа, экономика"] },
+{ word: "Moonlighting", definition: "Работа по совместительству, обычно в дополнение к основной работе, часто без уведомления основного работодателя.", context: "Буквально означает 'работать при лунном свете'. Термин существует давно, но получил новую актуальность с развитием гиг-экономики и удаленной работы.", year: 2022, tags: ["существительное", "работа, экономика"] },
+{ word: "Bare minimum Monday", definition: "Понедельник с минимумом работы — стратегия, когда в понедельник выполняют только самые необходимые задачи, чтобы постепенно войти в рабочую неделю.", context: "Концепция, популяризированная в TikTok как способ борьбы с выгоранием и тревожностью в начале рабочей недели.", year: 2023, tags: ["неологизм", "фразеологизм", "работа, психология"] },
+{ word: "Lazy girl job", definition: "Легкая высокооплачиваемая работа, которая не требует чрезмерных усилий и позволяет поддерживать work-life баланс.", context: "Тренд, популяризированный в социальных сетях, особенно среди женщин-миллениалов и поколения Z, стремящихся к балансу между работой и личной жизнью.", year: 2023, tags: ["неологизм", "существительное", "работа, социология"] },
+{ word: "Act your wage", definition: "Работай за свою зарплату — выполнение только тех обязанностей, которые соответствуют уровню оплаты, без бесплатной дополнительной работы.", context: "Фраза, выражающая идею, что сотрудники не должны выполнять работу, не соответствующую их зарплате или должностным обязанностям.", year: 2022, tags: ["сленг", "фразеологизм", "работа, экономика"] },
+{ word: "Coffee badging", definition: "Отметиться в офисе и уйти — практика, когда сотрудник приходит в офис ненадолго, чтобы 'отметиться', а затем уходит работать откуда угодно.", context: "Ответ сотрудников на требования возврата в офис после периода удаленной работы. Название происходит от идеи 'зайти на кофе и уйти'.", year: 2023, tags: ["неологизм", "существительное", "работа, технологии"] },
+{ word: "Phygital", definition: "Физический + цифровой — гибрид физического и цифрового опыта, технологий или продуктов.", context: "Портмоне из 'physical' (физический) и 'digital' (цифровой). Описывает технологии, которые объединяют физический и цифровой миры.", year: 2021, tags: ["неологизм", "прилагательное", "технологии, бизнес"] },
+{ word: "Metaverse", definition: "Метавселенная — концепция виртуального пространства, созданного с помощью технологий виртуальной и дополненной реальности.", context: "Термин, популяризированный компанией Meta (бывший Facebook). Описывает персистентные виртуальные пространства, где люди могут взаимодействовать через аватары.", year: 2021, tags: ["неологизм", "существительное", "технологии, интернет"] },
+{ word: "NFT", definition: "Невзаимозаменяемый токен — уникальный цифровой актив, представляющий право собственности на виртуальный или физический объект.", context: "Аббревиатура от 'non-fungible token'. Технология на основе блокчейна для создания уникальных цифровых активов, популярная в 2020-2022 годах.", year: 2020, tags: ["аббревиатура", "существительное", "технологии, крипто"] },
+{ word: "Web3", definition: "Децентрализованный интернет — концепция нового поколения интернета на основе блокчейна, предполагающая децентрализацию и возврат контроля пользователям.", context: "Концепция следующего поколения интернета, основанная на блокчейне, децентрализованных приложениях и криптоэкономике.", year: 2021, tags: ["неологизм", "существительное", "технологии, интернет"] },
+{ word: "Crypto", definition: "Криптовалюта — цифровая валюта, использующая криптографию для безопасности и работающая на технологии блокчейн.", context: "Сокращение от 'cryptocurrency'. Общий термин для цифровых валют, таких как Bitcoin, Ethereum и других.", year: 2017, tags: ["сокращение", "существительное", "технологии, финансы"] },
+{ word: "De-influencing", definition: "Анти-влияние — тренд, когда создатели контента отговаривают подписчиков от покупки ненужных или переоцененных товаров.", context: "Противоположность инфлюенсер-маркетингу. Создатели контента критикуют потребительскую культуру и рекомендуют не покупать определенные продукты.", year: 2023, tags: ["неологизм", "существительное", "маркетинг, соцсети"] },
+{ word: "Hybrid work", definition: "Гибридная работа — модель работы, сочетающая удаленную работу и работу в офисе.", context: "Модель работы, ставшая популярной после пандемии COVID-19, когда сотрудники часть времени работают из дома, а часть — в офисе.", year: 2021, tags: ["неологизм", "существительное", "работа, технологии"] },
+{ word: "Digital nomad", definition: "Цифровой кочевник — человек, который работает удаленно, используя цифровые технологии, и путешествует по разным местам.", context: "Термин, описывающий растущую группу профессионалов, которые работают удаленно из разных стран и городов, сочетая работу с путешествиями.", year: 2019, tags: ["неологизм", "существительное", "работа, технологии"] },
+{ word: "Touch grass", definition: "'Выйди на улицу' — фраза, используемая в интернете, чтобы сказать кому-то, что он слишком много времени проводит онлайн и ему нужно отдохнуть от интернета.", context: "Буквально означает 'потрогай траву'. Интернет-мем, используемый, чтобы посоветовать человеку отдохнуть от интернета и выйти в реальный мир.", year: 2021, tags: ["мем", "фразеологизм", "интернет"] },
+{ word: "Prompt", definition: "Запрос для нейросети — текстовая инструкция, которую пользователь вводит в искусственный интеллект для получения нужного результата.", context: "С развитием генеративного ИИ (ChatGPT, Midjourney и др.) 'prompt engineering' стало важным навыком — искусство формулирования запросов для получения лучших результатов от ИИ.", year: 2022, tags: ["неологизм", "существительное", "технологии, ИИ"] },
+{ word: "Generative AI", definition: "Генеративный ИИ — тип искусственного интеллекта, способный создавать новый контент (текст, изображения, музыку) на основе обученных данных.", context: "Технология, лежащая в основе таких инструментов, как ChatGPT, DALL-E, Midjourney. Способна генерировать оригинальный контент на основе паттернов, извлеченных из обучающих данных.", year: 2022, tags: ["неологизм", "существительное", "технологии, ИИ"] },
+{ word: "Deepfake", definition: "Реалистичная подделка видео или аудио, созданная с помощью искусственного интеллекта, где лицо или голос одного человека заменяется на другого.", context: "Комбинация 'deep learning' (глубокое обучение) и 'fake' (подделка). Технология, использующая ИИ для создания реалистичных поддельных медиа.", year: 2018, tags: ["неологизм", "существительное", "технологии, ИИ"] },
+{ word: "Doomsurfing", definition: "Пролистывание плохих новостей в интернете, часто вызывающее тревогу и стресс.", context: "Синоним doomscrolling, акцент на 'серфинге' по плохим новостям.", year: 2020, tags: ["неологизм", "существительное", "интернет, психология"] },
+{ word: "Hellscape", definition: "Ужасная ситуация или место, похожее на ад; часто используется метафорически для описания катастрофических ситуаций.", context: "Комбинация 'hell' (ад) и '-scape' (как в 'landscape' — пейзаж). Используется для драматического описания крайне негативных ситуаций.", year: 2022, tags: ["неологизм", "существительное", "интернет, культура"] },
+{ word: "Permacrisis", definition: "Состояние перманентного кризиса, продолжительный период нестабильности и неопределенности.", context: "Портмоне из 'permanent' (постоянный) и 'crisis' (кризис). Термин, описывающий ощущение непрекращающегося кризиса в современном мире.", year: 2022, tags: ["неологизм", "существительное", "социология, политика"] },
+{ word: "Vibe shift", definition: "Резкое изменение атмосферы, настроения или культурных трендов.", context: "Концепция, популяризированная культурным обозревателем Шоном Монэглом. Описывает моменты, когда культурные тенденции резко меняются.", year: 2022, tags: ["неологизм", "существительное", "культура, социология"] },
+{ word: "Bed-rotting", definition: "Проводить слишком много времени в кровати, обычно занимаясь пассивными занятиями (прокрутка соцсетей, просмотр сериалов).", context: "Буквально 'гниение в кровати'. Описывает поведение, особенно распространенное среди молодежи, когда человек проводит чрезмерное количество времени в кровати вне сна.", year: 2023, tags: ["неологизм", "существительное", "интернет, психология"] },
+{ word: "Loud budgeting", definition: "Открытое планирование бюджета, публичное обсуждение финансовых ограничений без стыда.", context: "Противоположность 'тихому богатству'. Финансовый тренд, популяризированный в TikTok, когда люди открыто говорят о своих финансовых ограничениях.", year: 2024, tags: ["неологизм", "существительное", "финансы, соцсети"] },
+{ word: "Girlboss", definition: "Успешная женщина-руководитель, предпринимательница, которая добилась успеха самостоятельно, часто с феминистским подтекстом.", context: "Термин, популяризированный в 2010-х, но в 2020-х получивший ироническую окраску из-за критики токсичной продуктивности и капитализма.", year: 2014, tags: ["сленг", "существительное", "работа, феминизм"] },
+{ word: "Soft life", definition: "Образ жизни без стресса, сосредоточенный на комфорте, удовольствиях и заботе о себе, а не на карьерных достижениях.", context: "Противоположность 'hustle culture' (культуре труда без отдыха). Особенно популярен среди женщин и миллениалов.", year: 2022, tags: ["неологизм", "существительное", "образ жизни, психология"] },
+{ word: "PowerPoint karaoke", definition: "Импровизированная презентация на случайные слайды, которые выступающий видит впервые; форма развлечения или тренировки навыков презентации.", context: "Как караоке, но с презентациями. Участники импровизируют речь на основе случайных слайдов, которые они видят впервые.", year: 2021, tags: ["неологизм", "существительное", "работа, развлечения"] },
+{ word: "Biohacking", definition: "Улучшение организма с помощью науки, технологий и изменения образа жизни для повышения продуктивности, здоровья и долголетия.", context: "Практика самосовершенствования организма через эксперименты с питанием, упражнениями, добавками и технологиями.", year: 2018, tags: ["неологизм", "существительное", "здоровье, технологии"] },
+{ word: "Clean eating", definition: "Питание 'чистыми' продуктами — натуральными, необработанными, без искусственных добавок.", context: "Диетический подход, фокусирующийся на цельных, необработанных продуктах. Популярен как реакция на распространение ультраобработанных продуктов.", year: 2015, tags: ["неологизм", "существительное", "здоровье, питание"] },
+{ word: "Contactless", definition: "Бесконтактный — технологии или взаимодействия, не требующие физического контакта.", context: "Термин, получивший массовое распространение во время пандемии COVID-19 для описания платежей, доставки и других услуг без физического контакта.", year: 2020, tags: ["неологизм", "прилагательное", "технологии, здоровье"] },
+{ word: "Goblincore", definition: "'Гоблинская' эстетика, прославляющая некрасивое, странное и природное, часто связанная с коллекционированием необычных предметов и связью с природой.", context: "Эстетика, противоположная 'чистым' и минималистичным трендам. Вдохновлена мифическими гоблинами, которые ценят странные и 'некрасивые' вещи.", year: 2021, tags: ["эстетика", "существительное", "интернет, образ жизни"] },
+{ word: "Dark academia", definition: "Темная академичность — эстетика и субкультура, вдохновленная классическим образованием, готической литературой и атмосферой старых университетов.", context: "Эстетика, популяризированная в TikTok и Tumblr, сочетающая любовь к учебе, классической литературе и определенному стилю одежды (твидовые пиджаки, оксфордские рубашки).", year: 2020, tags: ["эстетика", "существительное", "интернет, образование"] },
+{ word: "Clean girl aesthetic", definition: "Эстетика чистоты — стиль, подчеркивающий естественную красоту, минимализм и ухоженность, популяризированный в TikTok.", context: "Эстетика, характеризующаяся минимальным макияжем, аккуратными прическами, простой, но качественной одеждой и впечатлением общего благополучия.", year: 2022, tags: ["эстетика", "существительное", "интернет, мода"] },
+{ word: "It's giving...", definition: "Фраза 'это отдает...', используемая для описания настроения, атмосферы или ассоциаций, которые что-то вызывает.", context: "Грамматически неправильное, но популярное выражение в интернет-сленге. Например: 'This outfit is giving vintage vibes' (Этот наряд отдает винтажными вибрациями).", year: 2021, tags: ["сленг", "фразеологизм", "интернет"] },
+{ word: "I'm so back", definition: "Фраза 'я снова в игре', выражающая возвращение к чему-либо с новыми силами, уверенностью или успехом.", context: "Выражение, используемое, когда человек возвращается к деятельности после перерыва, особенно с улучшенными результатами или отношением.", year: 2022, tags: ["сленг", "фразеологизм", "интернет"] },
+{ word: "Let him cook", definition: "Фраза 'дай ему действовать', означающая позволить кому-то продолжать то, что он делает, особенно когда это выглядит многообещающе или интересно.", context: "Происходит из гейминга, где 'cook' может означать 'готовить' комбинацию действий или стратегию. Теперь используется в более широком контексте.", year: 2022, tags: ["мем", "фразеологизм", "интернет, гейминг"] },
+{ word: "Facts", definition: "Восклицание 'факты!', выражающее согласие с тем, что было сказано, подтверждение истинности высказывания.", context: "Сокращение от 'facts, no printer' (факты, без принтера), означающего, что что-то настолько верно, что не требует печати для подтверждения.", year: 2021, tags: ["сленг", "междометие", "интернет"] },
+{ word: "Based", definition: "Крутой, правильный, аутентичный; выражение одобрения чьих-либо действий или высказываний, особенно если они непопулярны, но принципиальны.", context: "Происходит из хип-хоп культуры, где 'based' означало 'под кайфом' от наркотиков. Сейчас означает действия или мнения, которые идут против мейнстрима, но являются аутентичными.", year: 2020, tags: ["сленг", "прилагательное", "интернет, культура"] },
+{ word: "Drip", definition: "Стиль, одежда, особенно дорогая или модная; также может означать общее впечатление уверенности и крутости.", context: "Сленговое слово для описания чьего-либо стиля или внешнего вида, особенно когда он выглядит дорого и модно.", year: 2018, tags: ["сленг", "существительное", "интернет, мода"] },
+{ word: "Bussin'", definition: "Невероятно вкусный, отличный, захватывающий.", context: "Происходит от 'busting' (взрывной). Используется для описания чего-то исключительно хорошего, особенно еды, но также и других вещей.", year: 2021, tags: ["сленг", "прилагательное", "интернет"] },
+{ word: "Main", definition: "Основной, любимый, главный; что-то или кто-то, кого предпочитают всем остальным в определенной категории.", context: "Из геймерского сленга, где 'main' означает любимого или основного персонажа. Теперь используется в более широком контексте.", year: 2019, tags: ["сленг", "прилагательное", "интернет, гейминг"] },
+{ word: "OP", definition: "Слишком сильный, несправедливо мощный (сокращение от 'overpowered').", context: "Геймерский термин для описания чего-то слишком сильного или несправедливого в игре. Теперь используется в других контекстах для описания чего-то чрезмерно эффективного.", year: 2018, tags: ["аббревиатура", "прилагательное", "интернет, гейминг"] },
+{ word: "Glow down", definition: "Изменение к худшему во внешности или жизни, противоположность glow-up.", context: "Ирония по отношению к 'glow-up'. Описывает ситуацию, когда человек или что-то становится хуже, а не лучше, со временем.", year: 2021, tags: ["сленг", "существительное", "интернет"] },
+{ word: "Hits different", definition: "Ощущается иначе — фраза, описывающая, что что-то вызывает более сильные или другие эмоции, чем обычно, часто из-за контекста или личного опыта.", context: "Изначально использовалось для описания музыки, которая звучит по-другому в определенных ситуациях. Теперь применяется к любым переживаниям.", year: 2020, tags: ["сленг", "фразеологизм", "интернет"] },
+{ word: "It's the... for me", definition: "Фраза 'меня цепляет именно...', используемая для выделения конкретной детали, которая особенно нравится или не нравится.", context: "Грамматическая конструкция, популярная в интернет-сленге. Например: 'It's the confidence for me' (Меня цепляет именно уверенность).", year: 2021, tags: ["сленг", "фразеологизм", "интернет"] },
+{ word: "Periodt", definition: "Точка, окончательно, без возражений; усиленная версия 'period' (точка) для подчеркивания окончательности утверждения.", context: "Происходит из балльной культуры. Добавление 't' в конце делает слово более выразительным. Используется для подчеркивания, что обсуждение закончено.", year: 2019, tags: ["сленг", "междометие", "интернет, поп-культура"] },
+{ word: "She ate", definition: "Фраза 'справилась идеально', выражающая, что женщина выполнила что-то исключительно хорошо, особенно в контексте выступления, внешности или достижения.", context: "Часть выражения 'she ate and left no crumbs' (она съела и не оставила крошек), означающего, что кто-то выполнил задачу безупречно.", year: 2021, tags: ["сленг", "фразеологизм", "интернет, поп-культура"] },
+{ word: "He ate", definition: "Фраза 'справился идеально', выражающая, что мужчина выполнил что-то исключительно хорошо.", context: "Мужской аналог 'she ate'. Часть выражения 'he ate and left no crumbs'.", year: 2021, tags: ["сленг", "фразеологизм", "интернет, поп-культура"] },
+{ word: "They ate", definition: "Фраза 'справились идеально', выражающая, что человек или группа выполнили что-то исключительно хорошо.", context: "Гендерно-нейтральная версия 'she/he ate'. Часть выражения 'they ate and left no crumbs'.", year: 2021, tags: ["сленг", "фразеологизм", "интернет, поп-культура"] },
+{ word: "Left on read", definition: "Оставить прочитанным — ситуация, когда кто-то прочитал ваше сообщение, но не ответил на него.", context: "Отсылка к функции 'прочитано' в мессенджерах. Описывает современную форму игнорирования в цифровой коммуникации.", year: 2017, tags: ["сленг", "фразеологизм", "интернет, отношения"] },
+{ word: "Ghosted", definition: "Когда вас игнорируют — пассивная форма глагола 'ghosting', описывающая состояние человека, которого внезапно перестали замечать.", context: "Состояние человека, который стал жертвой ghosting. Например: 'I've been ghosted' (Меня загостили).", year: 2016, tags: ["сленг", "прилагательное", "интернет, отношения"] },
+{ word: "Breadcrumbing", definition: "Оставлять 'хлебные крошки' — практика отправки случайных, необязательных сообщений или намеков, чтобы поддерживать чей-то интерес без намерения развивать отношения.", context: "Метафора из сказки о Гензеле и Гретель. Описывает тактику в отношениях, когда один человек дает достаточно внимания, чтобы другой не потерял интерес, но недостаточно для настоящих отношений.", year: 2018, tags: ["метафора", "существительное", "отношения, интернет"] },
+{ word: "Orbiting", definition: "Следить без взаимодействия — ситуация, когда человек следит за кем-то в социальных сетях, просматривает его контент, но не взаимодействует напрямую.", context: "Астрономическая метафора: как планета вращается вокруг звезды, не вступая в контакт. Особенно актуально после прекращения отношений, когда один из партнеров продолжает следить за другим в соцсетях.", year: 2019, tags: ["метафора", "существительное", "интернет, отношения"] },
+{ word: "Cuffing season", definition: "Сезон отношений — период в холодные месяцы (обычно с октября по февраль), когда люди чаще ищут отношения для совместного времяпрепровождения.", context: "Термин, описывающий сезонные колебания в поведении знакомств. Осенью и зимой люди чаще ищут партнеров для совместного времяпрепровождения в помещении.", year: 2016, tags: ["сленг", "существительное", "отношения"] },
+{ word: "Third wheel", definition: "Третий лишний — человек, который находится с парой и чувствует себя лишним в их компании.", context: "Метафора, сравнивающая человека с третьим колесом у велосипеда (который не нужен). Описывает неловкую ситуацию, когда один человек находится в компании пары.", year: 2020, tags: ["метафора", "существительное", "отношения"] },
+{ word: "Main squeeze", definition: "Главный партнер, основной романтический интерес.", context: "Сленговое выражение для обозначения основного романтического партнера. Менее формальное, чем 'boyfriend/girlfriend'.", year: 2019, tags: ["сленг", "существительное", "отношения"] },
+{ word: "Project Cybersmile", definition: "Кампания против кибербуллинга — конкретная инициатива или проект, направленный на борьбу с травлей в интернете.", context: "Название реальной организации, борющейся с кибербуллингом, но также используется как общий термин для подобных инициатив.", year: 2021, tags: ["проект", "существительное", "интернет, безопасность"] },
+];
+
+// DOM элементы
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const wordDisplay = document.getElementById('wordDisplay');
+const displayWord = document.getElementById('displayWord');
+const displayDefinition = document.getElementById('displayDefinition');
+const displayContext = document.getElementById('displayContext');
+const displayYear = document.getElementById('displayYear');
+const alphabeticalGrid = document.getElementById('alphabeticalGrid');
+const latestGrid = document.getElementById('latestGrid');
+const alphabetFilter = document.getElementById('alphabetFilter');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mainNav = document.getElementById('mainNav');
+const suggestForm = document.getElementById('suggestForm');
+const viewAllWords = document.getElementById('viewAllWords');
+
+// Текущий фильтр алфавита
+let currentLetterFilter = 'all';
+let showingAllWords = false;
+
+// Показать первое слово при загрузке
+function displayFirstWord() {
+if (allWords.length > 0) {
+displayWordDetails(allWords[0]);
+}
+}
+
+// Создать алфавитный фильтр
+function createAlphabetFilter() {
+alphabetFilter.innerHTML = '';
+
+// Кнопка "Все"
+const allButton = document.createElement('button');
+allButton.className = 'letter-btn active';
+allButton.textContent = 'Все';
+allButton.dataset.letter = 'all';
+allButton.addEventListener('click', () => {
+filterByLetter('all');
+document.querySelectorAll('.letter-btn').forEach(btn => btn.classList.remove('active'));
+allButton.classList.add('active');
+});
+alphabetFilter.appendChild(allButton);
+
+// Буквы английского алфавита
+for (let i = 65; i <= 90; i++) {
+const letter = String.fromCharCode(i);
+const button = document.createElement('button');
+button.className = 'letter-btn';
+button.textContent = letter;
+button.dataset.letter = letter;
+
+// Проверяем, есть ли слова на эту букву
+const hasWords = allWords.some(word => word.word.toUpperCase().startsWith(letter));
+if (!hasWords) {
+button.disabled = true;
+button.style.opacity = '0.5';
+button.style.cursor = 'not-allowed';
+}
+
+button.addEventListener('click', () => {
+if (!button.disabled) {
+showingAllWords = false;
+filterByLetter(letter);
+document.querySelectorAll('.letter-btn').forEach(btn => btn.classList.remove('active'));
+button.classList.add('active');
+}
+});
+
+alphabetFilter.appendChild(button);
+}
+}
+
+// Фильтр по букве
+function filterByLetter(letter) {
+currentLetterFilter = letter;
+populateAlphabeticalGrid();
+}
+
+// Заполнить алфавитную сетку
+function populateAlphabeticalGrid() {
+alphabeticalGrid.innerHTML = '';
+
+let wordsToShow = allWords;
+
+// Применяем фильтр по букве
+if (currentLetterFilter !== 'all') {
+wordsToShow = allWords.filter(word =>
+word.word.toUpperCase().startsWith(currentLetterFilter)
+);
+}
+
+// Показываем все слова или первые 12 при просмотре всех
+if (currentLetterFilter === 'all' && !showingAllWords) {
+wordsToShow = wordsToShow.slice(0, 12);
+}
+
+if (wordsToShow.length === 0) {
+alphabeticalGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-light); padding: 40px;">Нет слов на букву ' + currentLetterFilter + '</p>';
+return;
+}
+
+wordsToShow.forEach(wordData => {
+const wordCard = document.createElement('div');
+wordCard.className = 'word-card';
+wordCard.innerHTML = `
+<div class="word-card-header">
+<h4 class="word-card-title">${wordData.word}</h4>
+<div class="word-card-year">${wordData.year}</div>
+</div>
+<p class="word-card-definition">${wordData.definition}</p>
+`;
+
+wordCard.addEventListener('click', () => {
+displayWordDetails(wordData);
+// Прокрутка к отображению слова
+wordDisplay.scrollIntoView({ behavior: 'smooth' });
+});
+
+alphabeticalGrid.appendChild(wordCard);
+});
+}
+
+// Заполнить сетку последних добавлений
+function populateLatestGrid() {
+latestGrid.innerHTML = '';
+// Отображаем последние 8 добавленных слов
+const latestWords = [...allWords]
+.sort((a, b) => b.year - a.year) // Сортируем по году (новые сначала)
+.slice(0, 8);
+
+latestWords.forEach(wordData => {
+const wordCard = document.createElement('div');
+wordCard.className = 'word-card';
+wordCard.innerHTML = `
+<div class="word-card-header">
+<h4 class="word-card-title">${wordData.word}</h4>
+<div class="word-card-year">${wordData.year}</div>
+</div>
+<p class="word-card-definition">${wordData.definition}</p>
+`;
+
+wordCard.addEventListener('click', () => {
+displayWordDetails(wordData);
+// Прокрутка к отображению слова
+wordDisplay.scrollIntoView({ behavior: 'smooth' });
+});
+
+latestGrid.appendChild(wordCard);
+});
+}
+
+// Отобразить детали слова
+function displayWordDetails(wordData) {
+displayWord.textContent = wordData.word;
+displayDefinition.textContent = wordData.definition;
+displayContext.textContent = wordData.context;
+displayYear.textContent = wordData.year;
+wordDisplay.classList.add('active');
+
+// Обновить теги
+const wordTags = document.querySelector('.word-tags');
+wordTags.innerHTML = '';
+if (wordData.tags && wordData.tags.length > 0) {
+wordData.tags.forEach(tagText => {
+const tag = document.createElement('span');
+tag.className = 'tag';
+// Добавляем разные классы для разных типов тегов
+if (tagText.includes('сленг') || tagText.includes('мем') || tagText.includes('аббревиатура')) {
+tag.classList.add('tag-origin');
+} else if (tagText.includes('существительное') || tagText.includes('глагол') || tagText.includes('прилагательное') || tagText.includes('наречие')) {
+tag.classList.add('tag-type');
+} else {
+tag.classList.add('tag-domain');
+}
+tag.textContent = tagText;
+wordTags.appendChild(tag);
+});
+}
+}
+
+// Поиск слова
+function searchWord() {
+const searchTerm = searchInput.value.trim().toLowerCase();
+
+if (searchTerm === '') {
+alert('Введите слово для поиска');
+return;
+}
+
+// Поиск по массиву слов
+const foundWord = allWords.find(wordData =>
+wordData.word.toLowerCase() === searchTerm ||
+wordData.word.toLowerCase().includes(searchTerm) ||
+wordData.definition.toLowerCase().includes(searchTerm)
+);
+
+if (foundWord) {
+displayWordDetails(foundWord);
+// Прокрутка к отображению слова
+wordDisplay.scrollIntoView({ behavior: 'smooth' });
+} else {
+alert(`Слово "${searchTerm}" не найдено в словаре. Вы можете предложить его добавление в разделе "Предложить слово".`);
+}
+
+// Очистка поля поиска
+searchInput.value = '';
+}
+
+// Показать все слова
+function showAllWords() {
+showingAllWords = true;
+currentLetterFilter = 'all';
+document.querySelectorAll('.letter-btn').forEach(btn => btn.classList.remove('active'));
+document.querySelector('.letter-btn[data-letter="all"]').classList.add('active');
+populateAlphabeticalGrid();
+viewAllWords.style.display = 'none';
+
+// Прокрутка к сетке
+alphabeticalGrid.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', () => {
+displayFirstWord();
+createAlphabetFilter();
+populateAlphabeticalGrid();
+populateLatestGrid();
+
+// Обработчики событий
+searchBtn.addEventListener('click', searchWord);
+
+searchInput.addEventListener('keypress', (e) => {
+if (e.key === 'Enter') {
+searchWord();
+}
+});
+
+// Мобильное меню
+mobileMenuBtn.addEventListener('click', () => {
+mainNav.classList.toggle('active');
+});
+
+// Закрытие мобильного меню при клике на ссылку
+document.querySelectorAll('nav a').forEach(link => {
+link.addEventListener('click', () => {
+mainNav.classList.remove('active');
+});
+});
+
+// Форма предложения слова
+if (suggestForm) {
+suggestForm.addEventListener('submit', (e) => {
+e.preventDefault();
+alert('Спасибо! Ваше предложение отправлено на модерацию. После проверки слово может быть добавлено в словарь.');
+suggestForm.reset();
+});
+}
+
+// Показать все слова
+if (viewAllWords) {
+viewAllWords.addEventListener('click', (e) => {
+e.preventDefault();
+showAllWords();
+});
+}
+
+// Плавная прокрутка для навигационных ссылок
+document.querySelectorAll('nav a').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+
+const targetId = this.getAttribute('href');
+const targetElement = document.querySelector(targetId);
+
+if (targetElement) {
+// Удаляем активный класс у всех ссылок
+document.querySelectorAll('nav a').forEach(link => {
+link.classList.remove('active');
+});
+
+// Добавляем активный класс текущей ссылке
+this.classList.add('active');
+
+// Прокрутка к цели
+window.scrollTo({
+top: targetElement.offsetTop - 100,
+behavior: 'smooth'
+});
+}
+});
+});
+});
+</script>
+</body>
+</html>
